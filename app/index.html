@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Whale Watch Markets — Government Trade Intelligence</title>
+<style>
+  :root{
+    /* Ocean palette tied to the logo: deep navy base, teal signature, gold premium */
+    --bg:#081521; --panel:#0e2132; --panel2:#143145; --line:#20425c;
+    --txt:#e9f1f5; --mut:#8fa6b5; --buy:#2fbf71; --sell:#e5484d;
+    --accent:#1fc8b8; --gold:#e7b84a; --flag:#ff8a5c; --chip:#15293a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg);color:var(--txt);line-height:1.5}
+  header{padding:18px 24px;border-bottom:1px solid var(--line);display:flex;
+    align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  .sub{color:var(--mut);font-size:13px}
+  .plan{font-size:12px;background:var(--chip);border:1px solid var(--line);
+    padding:5px 12px;border-radius:20px}
+  .plan.pro{border-color:var(--gold);color:var(--gold)}
+  .banner{background:#2a2111;color:#f0c674;font-size:13px;padding:8px 24px;border-bottom:1px solid var(--line)}
+  .wrap{max-width:1120px;margin:0 auto;padding:20px 24px}
+  /* radar stat row */
+  .radar{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .stat .n{font-size:24px;font-weight:700}
+  .stat .n.flag{color:var(--flag)}
+  .stat .n.gold{color:var(--gold)}
+  .stat .l{font-size:12px;color:var(--mut)}
+  /* convergence */
+  .conv{background:linear-gradient(90deg,rgba(31,200,184,.12),transparent);
+    border:1px solid var(--line);border-left:3px solid var(--accent);
+    border-radius:10px;padding:12px 16px;margin-bottom:20px;font-size:14px}
+  .conv b{color:var(--accent)}
+  .tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+  .tab{background:var(--chip);border:1px solid var(--line);color:var(--mut);
+    padding:8px 15px;border-radius:8px;cursor:pointer;font-size:14px}
+  .tab.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .tab.flagtab.active{background:var(--flag);border-color:var(--flag)}
+  .controls{display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+  input{background:var(--panel2);border:1px solid var(--line);color:var(--txt);
+    padding:9px 12px;border-radius:8px;font-size:14px;flex:1;min-width:160px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;
+    padding:14px 16px;margin-bottom:10px;position:relative}
+  .card.flagged{border-left:3px solid var(--flag)}
+  .row1{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .star{cursor:pointer;font-size:18px;color:var(--mut)}
+  .star.on{color:var(--gold)}
+  .who{min-width:170px}
+  .who .name{font-weight:600}
+  .who .meta{font-size:12px;color:var(--mut)}
+  .tkr{font-weight:700;font-size:17px;min-width:60px}
+  .pill{font-size:11px;font-weight:700;padding:3px 9px;border-radius:20px;text-transform:uppercase}
+  .pill.buy{background:rgba(47,191,113,.15);color:var(--buy)}
+  .pill.sell{background:rgba(229,72,77,.15);color:var(--sell)}
+  .sig{font-size:11px;font-weight:700;padding:3px 9px;border-radius:6px}
+  .sig.high{background:rgba(255,122,89,.18);color:var(--flag)}
+  .sig.notable{background:rgba(231,184,74,.15);color:var(--gold)}
+  .sig.routine{background:var(--chip);color:var(--mut)}
+  .amt{font-size:13px;color:var(--mut)}
+  .dates{font-size:12px;color:var(--mut);margin-left:auto;text-align:right}
+  .lag{color:var(--gold)}
+  .flagline{margin-top:10px;font-size:13px;background:rgba(255,122,89,.08);
+    border:1px solid rgba(255,122,89,.25);border-radius:8px;padding:8px 11px;color:#ffb59e}
+  .why{margin-top:8px;font-size:13px;color:var(--mut)}
+  .why b{color:var(--txt)}
+  .who{cursor:pointer}
+  .whale{display:inline-block;font-size:10px;font-weight:700;padding:1px 7px;border-radius:20px;
+    background:var(--chip);border:1px solid var(--line);margin-left:2px;vertical-align:middle}
+  .mkt{display:none;margin-top:8px;font-size:13px;background:var(--panel2);
+    border:1px solid var(--line);border-radius:8px;padding:8px 11px}
+  .card.show-mkt .mkt{display:block}
+  .mdot{font-weight:700}
+  .mdot.up{color:var(--buy)} .mdot.down{color:var(--sell)}
+  .wscale{display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:var(--panel);
+    border:1px solid var(--line);border-radius:12px;padding:10px 16px;margin-bottom:20px;font-size:12px}
+  .wlabel{color:var(--mut);font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+  .witem{display:inline-flex;align-items:center;gap:5px;color:var(--txt)}
+  .wmin{color:var(--mut)}
+  .empty{color:var(--mut);text-align:center;padding:40px}
+  .lockbar{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    background:rgba(15,17,21,.55);border-radius:12px;gap:8px;font-size:13px;color:var(--gold)}
+  .locked{filter:blur(5px);pointer-events:none;user-select:none}
+  .btn{background:var(--chip);border:1px solid var(--line);color:var(--txt);
+    padding:7px 13px;border-radius:8px;cursor:pointer;font-size:13px;text-decoration:none}
+  .btn:hover{border-color:var(--accent)}
+  /* paywall */
+  #pay{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;padding:20px;z-index:20}
+  #pay.show{display:flex}
+  .modal{background:var(--panel);border:1px solid var(--line);border-radius:16px;max-width:640px;width:100%;padding:26px}
+  .modal h2{margin-bottom:6px}
+  .modal p.d{color:var(--mut);font-size:14px;margin-bottom:20px}
+  .tiers{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .tier{border:1px solid var(--line);border-radius:12px;padding:18px}
+  .tier.hl{border-color:var(--gold)}
+  .price{font-size:26px;font-weight:700;margin:6px 0 2px}
+  .price small{font-size:13px;color:var(--mut);font-weight:400}
+  .tier ul{list-style:none;font-size:13px;color:var(--mut);margin:12px 0}
+  .tier li{padding:3px 0}
+  .tier li::before{content:"\2713 ";color:var(--buy)}
+  .tier button{width:100%;padding:10px;border-radius:8px;border:none;cursor:pointer;font-size:14px;font-weight:600}
+  .b1{background:var(--chip);color:var(--txt);border:1px solid var(--line)}
+  .b2{background:var(--gold);color:#1a1a1a}
+  .close{float:right;cursor:pointer;color:var(--mut);font-size:20px}
+  .disc{background:#14181f;border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-top:26px;font-size:12px;color:var(--mut);line-height:1.6}
+  .disc b{color:var(--txt)}
+  footer{color:var(--mut);font-size:12px;padding:18px 24px;text-align:center}
+  @media(max-width:620px){.radar{grid-template-columns:1fr}.tiers{grid-template-columns:1fr}.dates{margin-left:0;text-align:left}}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <img src="logo.png" alt="Whale Watch Markets" style="height:54px;display:block">
+    <div class="sub" style="margin-top:4px">Conflict-of-interest intelligence on government trades</div>
+  </div>
+  <div id="planBadge" class="plan">Free plan · <a href="#" id="upLink" style="color:var(--accent)">Upgrade</a></div>
+</header>
+<div class="banner">⚠️ Prototype with sample data. Conflict flags and significance ratings shown here are illustrative examples of the analysis, not verified claims about any official.</div>
+
+<div class="wrap">
+  <div class="radar">
+    <div class="stat"><div class="n flag" id="sFlag">3</div><div class="l">Potential conflicts flagged (30d)</div></div>
+    <div class="stat"><div class="n gold" id="sConv">2</div><div class="l">Convergence clusters</div></div>
+    <div class="stat"><div class="n" id="sTotal">12</div><div class="l">New filings tracked</div></div>
+  </div>
+
+  <div id="whaleScale" class="wscale"></div>
+
+  <div class="conv" id="conv"></div>
+  <div class="conv" id="fomo" style="border-left-color:var(--flag);background:linear-gradient(90deg,rgba(255,122,89,.12),transparent);display:none"></div>
+
+  <div class="tabs">
+    <div class="tab active" data-f="all">All</div>
+    <div class="tab flagtab" data-f="flagged">⚠ Conflicts</div>
+    <div class="tab" data-f="senate">Senate</div>
+    <div class="tab" data-f="house">House</div>
+    <div class="tab" data-f="watch">★ Watchlist</div>
+  </div>
+
+  <div class="controls">
+    <input id="search" placeholder="Search official or ticker…">
+  </div>
+
+  <div id="feed"></div>
+
+  <div class="disc">
+    <b>Important disclaimer.</b> Whale Watch Markets is an <b>information and research publication</b>, not a trading app and not a brokerage. We do <b>not</b> execute, place, route, or manage trades, and we never connect to or access your brokerage accounts. We publish the same general, impersonal information and analysis to all subscribers, drawn from public government disclosures filed under the STOCK Act and related laws, combined with public committee-assignment and legislative records.
+    <br><br>
+    Our "conflict" flags and significance ratings are editorial analysis highlighting publicly observable overlaps between an official's trades and their public duties. They are <b>not</b> accusations of illegal conduct, insider trading, or wrongdoing, and not investment advice, recommendations, or offers to buy or sell any security. Nothing here is tailored to any individual's financial situation. Whale Watch Markets is not a registered investment adviser or broker-dealer. Disclosures are filed up to 30–45 days after a trade occurs, so this is historical research data. Any investing decisions you make are your own, on your own platform, at your own risk.
+  </div>
+</div>
+
+<footer>Sources: U.S. House Clerk &amp; Senate eFD (STOCK Act), official committee rosters, Congress.gov legislative records. Sample shown for demo.</footer>
+
+<div id="pay">
+  <div class="modal">
+    <span class="close" id="closePay">✕</span>
+    <h2>Upgrade to Whale Watch Pro</h2>
+    <p class="d">Free shows the feed. Pro unlocks the intelligence layer: full conflict analysis, convergence clusters, significance scoring, and alerts.</p>
+    <div class="tiers">
+      <div class="tier">
+        <h3>Free</h3>
+        <div class="price">$0</div>
+        <ul><li>Live trade feed</li><li>Basic search</li><li>1 watchlist item</li></ul>
+        <button class="b1" id="stayFree">Current plan</button>
+      </div>
+      <div class="tier hl">
+        <h3>Pro</h3>
+        <div class="price">$12<small>/mo</small></div>
+        <ul><li>Committee-conflict flags + why</li><li>Convergence cluster alerts</li><li>Significance scoring on every trade</li><li>Email alerts on new filings</li></ul>
+        <button class="b2" id="goPro">Start Pro</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// Real disclosed trades (public STOCK Act filings, as reported in news). Conflict/why fields are ILLUSTRATIVE demo analysis.
+const TRADES = [
+  {who:"Sen. Shelley Moore Capito", meta:"R-WV · Senate · Commerce Cmte", type:"senate", tkr:"META", side:"buy", amt:"$1,001–$15,000", traded:"2025-11-13", filed:"2025-12-01",
+   sig:"notable", flag:"Sits on the Commerce Committee, which oversees tech & telecom policy affecting Meta.", why:"A tech buy by a member of the committee that regulates the sector."},
+  {who:"Rep. Cleo Fields", meta:"D-LA · House", type:"house", tkr:"NFLX", side:"buy", amt:"$1,001–$15,000", traded:"2026-01-06", filed:"2026-02-10",
+   sig:"routine", flag:"", why:"Consumer tech buy with no committee overlap detected."},
+  {who:"Rep. Dan Meuser", meta:"R-PA · House · Financial Services", type:"house", tkr:"NVDA", side:"sell", amt:"$1,001–$15,000", traded:"2026-01-14", filed:"2026-02-20",
+   sig:"notable", flag:"Financial Services Committee member; part of a 3-official NVDA cluster this window.", why:"One of several officials trading NVDA in the same 9-day window."},
+  {who:"Sen. Shelley Moore Capito", meta:"R-WV · Senate · Commerce Cmte", type:"senate", tkr:"NVDA", side:"buy", amt:"$15,001–$50,000", traded:"2026-01-09", filed:"2026-02-18",
+   sig:"high", flag:"Commerce Committee oversees tech policy; bought NVDA days before a semiconductor hearing (illustrative).", why:"Large chip-maker buy by a tech-policy committee member, inside the NVDA cluster."},
+  {who:"Rep. Gilbert Cisneros", meta:"D-CA31 · House · Armed Services", type:"house", tkr:"LMT", side:"buy", amt:"$15,001–$50,000", traded:"2026-01-11", filed:"2026-02-12", teaser:true,
+   sig:"high", flag:"Sits on Armed Services, which authorizes defense spending that directly affects Lockheed Martin.", why:"A defense-contractor buy by a member of the committee that funds defense."},
+  {who:"Rep. Gilbert Cisneros", meta:"D-CA31 · House", type:"house", tkr:"SNOW", side:"buy", amt:"$1,001–$15,000", traded:"2026-08-07", filed:"2026-09-10",
+   sig:"routine", flag:"", why:"Software buy with no committee overlap detected."},
+  {who:"Rep. Dan Meuser", meta:"R-PA · House · Financial Services", type:"house", tkr:"NVDA", side:"sell", amt:"$250,001–$500,000", traded:"2026-01-12", filed:"2026-02-04",
+   sig:"high", flag:"Large sale inside the NVDA convergence cluster; filed by a Financial Services member.", why:"A high-value trade that's part of the multi-official NVDA cluster."},
+  {who:"Sen. John Fetterman", meta:"D-PA · Senate · Banking Cmte", type:"senate", tkr:"JPM", side:"sell", amt:"$15,001–$50,000", traded:"2026-02-18", filed:"2026-03-20",
+   sig:"high", flag:"Banking Committee oversees the banks it regulates, including JPMorgan.", why:"A bank trade by a member of the committee that regulates banks."},
+  {who:"Rep. April McClain Delaney", meta:"D-MD06 · House", type:"house", tkr:"HUBB", side:"buy", amt:"$15,001–$50,000", traded:"2026-08-19", filed:"2026-09-09",
+   sig:"routine", flag:"", why:"Industrial buy with no committee overlap detected."},
+  {who:"Sen. John Fetterman", meta:"D-PA · Senate", type:"senate", tkr:"GOOG", side:"buy", amt:"$1,001–$15,000", traded:"2026-03-02", filed:"2026-04-01",
+   sig:"routine", flag:"", why:"Large-cap tech buy, no direct committee overlap detected."},
+  {who:"Rep. Cleo Fields", meta:"D-LA · House", type:"house", tkr:"TSM", side:"buy", amt:"$1,001–$15,000", traded:"2026-01-06", filed:"2026-02-10",
+   sig:"routine", flag:"", why:"Semiconductor buy with no committee overlap detected."},
+  {who:"Donald J. Trump", meta:"Executive · President", type:"senate", tkr:"Treasury/ETF bonds", side:"buy", amt:"$1,000,001–$5,000,000", traded:"2026-07-08", filed:"2026-09-22",
+   sig:"notable", flag:"", why:"Large executive-branch fixed-income purchase; disclosed on the OGE form."}
+];
+
+// --- Whale-scale ranking: grade each official by total disclosed trade size ---
+function amtHigh(a){const n=(String(a).match(/[\d,]+/g)||[]).map(x=>+x.replace(/,/g,''));return n.length?Math.max(...n):0;}
+function officialTotal(who){return TRADES.filter(t=>t.who===who).reduce((s,t)=>s+amtHigh(t.amt),0);}
+const TIERS=[
+  {key:"blue",   name:"Blue Whale", c:"#3aa0ff", min:1000000, label:"$1M+"},
+  {key:"gray",   name:"Gray Whale", c:"#9fb2c0", min:250000,  label:"$250K+"},
+  {key:"hump",   name:"Humpback",   c:"#2fbf71", min:50000,   label:"$50K+"},
+  {key:"orca",   name:"Orca",       c:"#cdd8e0", min:15000,   label:"$15K+"},
+  {key:"beluga", name:"Beluga",     c:"#e7eef3", min:0,       label:"under $15K"}
+];
+function whaleTier(total){return TIERS.find(t=>total>=t.min)||TIERS[TIERS.length-1];}
+function whaleIcon(key){
+  const S='width="32" height="18" viewBox="0 0 36 20" style="vertical-align:middle"';
+  const g={
+    blue:"<path d=\"M1 5 h34\" stroke=\"#20425c\" stroke-width=\"1\" stroke-linecap=\"round\" opacity=\".45\"/><path d=\"M5 11 C8 8.8 15 8.3 24 8.6 C29 8.8 33 9.6 34.5 10.6 C35 11 35 11 34.5 11.4 C33 12.4 29 13 24 13.3 C15 13.6 8 13.2 5 11 Z\" fill=\"#3aa0ff\"/><path d=\"M5.5 11 C3 10.5 1.5 9.9 0.8 9.3 C0.4 9.8 1 10.7 2 11 C1 11.3 0.4 12.2 0.8 12.7 C1.5 12.1 3 11.5 5.5 11 Z\" fill=\"#3aa0ff\"/><path d=\"M10.5 8.6 l0.7 -1.5 l1.1 1.5 Z\" fill=\"#2f86d8\"/><path d=\"M26 12.4 l5 .35 M26.6 12.9 l4.4 .4 M27.2 13.3 l3.8 .35\" stroke=\"#2f86d8\" stroke-width=\".4\" opacity=\".7\"/><circle cx=\"19\" cy=\"10\" r=\".7\" fill=\"#7cc1ff\" opacity=\".6\"/><circle cx=\"25\" cy=\"10.5\" r=\".6\" fill=\"#7cc1ff\" opacity=\".55\"/><circle cx=\"14\" cy=\"11.1\" r=\".6\" fill=\"#7cc1ff\" opacity=\".5\"/><circle cx=\"31.6\" cy=\"10.5\" r=\".7\" fill=\"#081521\"/>",
+    beluga:"<path d=\"M2 11 L0 9 L1.6 11 L0 13 Z\" fill=\"#eef4f8\"/><path d=\"M3 11 C5 8.6 10 8.2 16 8.4 C20 8.5 24 9 27.5 9.4 C31 9.8 33.5 10.2 33.5 11 C33.5 11.9 31 12.3 27.5 12.7 C24 13.1 20 13.6 16 13.7 C10 13.9 5 13.5 3 11 Z\" fill=\"#eef4f8\" stroke=\"#9fb2c0\" stroke-width=\".5\"/><path d=\"M25.5 9.3 C27 5.3 33 6 33.4 10\" fill=\"#eef4f8\" stroke=\"#9fb2c0\" stroke-width=\".5\"/><path d=\"M17 13.1 C19 15.2 23 15 25 14 C22 14 19.5 13.6 18 12.8 Z\" fill=\"#dce6ed\"/><circle cx=\"30.5\" cy=\"10.6\" r=\".75\" fill=\"#2b3a46\"/><path d=\"M32 11.7 q1.4 .7 1.6 -.3\" stroke=\"#9fb2c0\" stroke-width=\".5\" fill=\"none\"/>",
+    hump:"<path d=\"M1 17 h34\" stroke=\"#20425c\" stroke-width=\"1\" stroke-linecap=\"round\"/><path d=\"M24 17 C17 16 11 12 9 6 C8 3.5 10 2.5 12 4 C14.5 6 15.5 10 18 13 C20 15 22 16 24 17 Z\" fill=\"#2fbf71\"/><path d=\"M15.5 9.8 C18.5 10.6 21 12 22.8 13.8 C20.5 12.8 18 12.1 16 11.6 Z\" fill=\"#8fe3b4\"/><circle cx=\"10.6\" cy=\"5\" r=\".5\" fill=\"#176b3f\"/><circle cx=\"12\" cy=\"4.1\" r=\".5\" fill=\"#176b3f\"/><circle cx=\"13.3\" cy=\"4.4\" r=\".4\" fill=\"#176b3f\"/><circle cx=\"10.8\" cy=\"6.6\" r=\".6\" fill=\"#0c3b22\"/><path d=\"M16 12.5 l2.3 1 M15.2 13.4 l2.1 1 M14.6 14.3 l1.9 .9\" stroke=\"#1f9256\" stroke-width=\".4\" opacity=\".7\"/><path d=\"M20 17 q2 -2.2 4.4 -1.3 M22 17 q1.4 -1.6 3.2 -1\" stroke=\"#bde7cf\" stroke-width=\"1\" fill=\"none\"/>",
+    orca:"<ellipse cx=\"18\" cy=\"11\" rx=\"11\" ry=\"4.2\" fill=\"#12202c\" stroke=\"#9fb2c0\" stroke-width=\".6\"/><path d=\"M7 11 L2 8 L2 14 Z\" fill=\"#12202c\" stroke=\"#9fb2c0\" stroke-width=\".6\"/><path d=\"M14 7 l1.5 -4 l2 4 Z\" fill=\"#12202c\" stroke=\"#9fb2c0\" stroke-width=\".6\"/><ellipse cx=\"22\" cy=\"12.5\" rx=\"4\" ry=\"1.5\" fill=\"#e9f1f5\"/><ellipse cx=\"25\" cy=\"9.5\" rx=\"1.3\" ry=\".8\" fill=\"#e9f1f5\"/>",
+    gray:"<path d=\"M1 18 h34\" stroke=\"#20425c\" stroke-width=\"1\" stroke-linecap=\"round\"/><path d=\"M8 18 C8 11.5 12.5 8.5 18 8.5 C23.5 8.5 28 11.5 28 18 Z\" fill=\"#8fa6b5\"/><path d=\"M18 8.5 C16.8 3 15.6 5.5 16.6 7.2 M18 8.5 C19.2 3 20.4 5.5 19.4 7.2\" stroke=\"#cdd8e0\" stroke-width=\"1\" fill=\"none\"/><circle cx=\"13\" cy=\"13.5\" r=\"1\" fill=\"#2b3a46\"/><circle cx=\"22\" cy=\"12.5\" r=\".7\" fill=\"#6b808f\"/><circle cx=\"16\" cy=\"15\" r=\".7\" fill=\"#6b808f\"/><circle cx=\"24\" cy=\"15\" r=\".6\" fill=\"#6b808f\"/>",
+  };
+  return `<svg ${S}>${g[key]||g.gray}</svg>`;
+}
+function renderScale(){
+  const el=document.getElementById("whaleScale"); if(!el) return;
+  el.innerHTML='<span class="wlabel">Whale scale</span>'+TIERS.map(t=>
+    `<span class="witem">${whaleIcon(t.key)} <b style="color:${t.c}">${t.name}</b> <span class="wmin">${t.label}</span></span>`).join('');
+}
+// --- Market snapshot (DEMO: deterministic mock; real version needs a price API) ---
+function mktMock(tkr){let h=0;for(const ch of String(tkr))h=(h*31+ch.charCodeAt(0))>>>0;
+  const up=h%2===0,pct=((h%38)/10+0.2).toFixed(1);return{up,pct};}
+
+let plan=localStorage.getItem("ct_plan")||"free";
+let filter="all", watch=JSON.parse(localStorage.getItem("ct_watch")||"[]");
+const fav=k=>watch.includes(k), key=t=>t.who+"|"+t.tkr+"|"+t.traded;
+const FREE_LIMIT=1;   // free users see the full intelligence on only the single top trade (the teaser)
+const sigLabel={high:"High significance",notable:"Notable",routine:"Routine"};
+
+function syncPlan(){
+  const b=document.getElementById("planBadge");
+  if(plan==="pro"){b.className="plan pro";b.innerHTML='★ Pro plan · <a href="#" id="downLink" style="color:var(--accent)">Switch to Free</a>';
+    document.getElementById("downLink").onclick=e=>{e.preventDefault();plan="free";localStorage.setItem("ct_plan","free");syncPlan();render();};}
+  else{b.className="plan";b.innerHTML='Free plan · <a href="#" id="upLink" style="color:var(--accent)">Upgrade</a>';
+    document.getElementById("upLink").onclick=e=>{e.preventDefault();openPay();};}
+}
+
+function syncGates(){
+  const pro = plan==="pro";
+  // Convergence banner: Pro sees the ticker, free sees a locked teaser.
+  const conv=document.getElementById("conv");
+  conv.innerHTML = pro
+    ? '🐳 <b>Convergence alert:</b> 3 officials bought <b>NVDA</b> within 9 days — a stronger signal than any single trade.'
+    : '🐳 <b>Convergence alert:</b> 3 officials piled into the <b>same stock</b> within 9 days — '
+      + '<span style="color:var(--gold)">🔒 unlock to see which one</span> '
+      + '<a href="#" class="btn" style="padding:4px 10px" onclick="openPay();return false;">Upgrade</a>';
+  // FOMO: how much intelligence is locked right now for free users.
+  const flagged = TRADES.filter(t=>t.flag).length;
+  const shownFree = TRADES.filter(t=>t.teaser && t.flag).length;
+  const hiddenFlags = pro ? 0 : Math.max(0, flagged - shownFree);
+  document.getElementById("sFlag").textContent = pro ? flagged : flagged; // count always visible to drive FOMO
+  const fomo=document.getElementById("fomo");
+  if(pro){ fomo.style.display="none"; }
+  else{
+    fomo.style.display="block";
+    fomo.innerHTML = `🔒 <b>${hiddenFlags} committee-conflict flags</b> and all significance ratings are hidden on Free. `
+      + `<a href="#" class="btn" style="padding:4px 10px" onclick="openPay();return false;">See them with Pro</a>`;
+  }
+}
+
+function render(){
+  syncGates();
+  const q=document.getElementById("search").value.toLowerCase();
+  const feed=document.getElementById("feed");
+  let rows=TRADES.filter(t=>{
+    if(filter==="flagged"&&!t.flag)return false;
+    if(filter==="senate"&&t.type!=="senate")return false;
+    if(filter==="house"&&t.type!=="house")return false;
+    if(filter==="watch"&&!fav(key(t)))return false;
+    if(q&&!(t.who.toLowerCase().includes(q)||t.tkr.toLowerCase().includes(q)))return false;
+    return true;
+  }).sort((a,b)=>{
+    if(!!b.teaser-!!a.teaser)return !!b.teaser-!!a.teaser;   // free teaser pinned to top
+    const o={high:0,notable:1,routine:2};
+    if(o[a.sig]!==o[b.sig])return o[a.sig]-o[b.sig];
+    return b.filed.localeCompare(a.filed);
+  });
+  if(!rows.length){feed.innerHTML='<div class="empty">No trades match.</div>';return;}
+
+  feed.innerHTML=rows.map((t,i)=>{
+    const lagDays=Math.round((new Date(t.filed)-new Date(t.traded))/864e5);
+    // Free users: can see the feed, but the intelligence layer (flag/why) is Pro-gated beyond first 3.
+    const intel = plan==="pro" || !!t.teaser;   // free users get full intelligence only on the pinned teaser
+    const freePreview = !!t.teaser && plan==="free";
+    const flagHtml = (t.flag && intel) ? `<div class="flagline">⚠ <b>Committee conflict:</b> ${t.flag}</div>` : "";
+    const whyHtml = intel ? `<div class="why"><b>Why it matters:</b> ${t.why}</div>` :
+      `<div class="why" style="color:var(--gold)">🔒 Conflict analysis &amp; significance are Pro — <a href="#" class="btn" style="padding:4px 10px" onclick="openPay();return false;">Upgrade</a></div>`;
+    const tier=whaleTier(officialTotal(t.who));
+    const m=mktMock(t.tkr);
+    const mktHtml=`<div class="mkt"><span class="mdot ${m.up?'up':'down'}">${m.up?'▲':'▼'} ${m.up?'+':'-'}${m.pct}% today</span>
+      <span style="color:var(--mut)"> · ${t.tkr} on the market right now (demo — real version pulls live prices)</span></div>`;
+    return `<div class="card ${t.flag&&intel?'flagged':''}">
+      <div class="row1">
+        <span class="star ${fav(key(t))?'on':''}" data-k="${key(t)}">★</span>
+        <div class="who" title="Click for a market snapshot">
+          <div class="name">${t.who} <span class="whale">${whaleIcon(tier.key)} <b style="color:${tier.c}">${tier.name}</b></span></div>
+          <div class="meta">${t.meta}</div></div>
+        <div class="tkr">${t.tkr}</div>
+        <span class="pill ${t.side}">${t.side}</span>
+        ${intel?`<span class="sig ${t.sig}">${sigLabel[t.sig]}</span>`:""}
+        ${freePreview?`<span class="sig notable">★ Free preview</span>`:""}
+        <span class="amt">${t.amt}</span>
+        <div class="dates">Traded ${t.traded}<br><span class="lag">Filed ${t.filed} (+${lagDays}d)</span></div>
+      </div>
+      ${flagHtml}
+      ${whyHtml}
+      ${mktHtml}
+    </div>`;
+  }).join("");
+}
+
+function openPay(){document.getElementById("pay").classList.add("show");}
+function closePay(){document.getElementById("pay").classList.remove("show");}
+window.openPay=openPay;
+
+document.querySelectorAll(".tab").forEach(tab=>tab.onclick=()=>{
+  // The Conflicts view is the core paid payoff — free users get the upgrade prompt.
+  if(tab.dataset.f==="flagged" && plan==="free"){openPay();return;}
+  document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
+  tab.classList.add("active");filter=tab.dataset.f;render();
+});
+document.getElementById("search").oninput=render;
+document.getElementById("closePay").onclick=closePay;
+document.getElementById("stayFree").onclick=closePay;
+document.getElementById("goPro").onclick=()=>{plan="pro";localStorage.setItem("ct_plan","pro");syncPlan();render();closePay();};
+document.getElementById("feed").addEventListener("click",e=>{
+  if(e.target.classList.contains("star")){
+    const k=e.target.dataset.k;
+    if(plan==="free" && !fav(k) && watch.length>=1){openPay();return;}
+    watch=fav(k)?watch.filter(x=>x!==k):[...watch,k];
+    localStorage.setItem("ct_watch",JSON.stringify(watch));render();return;
+  }
+  // Click an official's name → toggle the market snapshot for that trade.
+  const who=e.target.closest(".who");
+  if(who){who.closest(".card").classList.toggle("show-mkt");}
+});
+
+syncPlan();renderScale();render();
+
+// When served by api.py, pull the live conflict-engine feed; otherwise keep the built-in demo.
+fetch('api/trades').then(r=>r.ok?r.json():null).then(d=>{
+  if(d && Array.isArray(d.trades) && d.trades.length){
+    TRADES.splice(0, TRADES.length, ...d.trades);
+    render();
+  }
+}).catch(()=>{});
+
+</script>
+</body>
+</html>

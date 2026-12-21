@@ -1,0 +1,6 @@
+flask>=3.0
+gunicorn>=21.0
+requests>=2.31
+# PDF parsing for the watcher's parse_ptr_pdf() step, when you build it out:
+# pdfplumber>=0.11
+# pytesseract>=0.3   # plus the system 'tesseract' binary for scanned filings

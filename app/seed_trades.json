@@ -1,0 +1,14 @@
+[
+  {"who":"Rep. Gilbert Cisneros","meta":"D-CA31 · House · Armed Services","type":"house","tkr":"LMT","side":"buy","amt":"$15,001–$50,000","traded":"2026-01-11","filed":"2026-02-12","teaser":true},
+  {"who":"Sen. Shelley Moore Capito","meta":"R-WV · Senate · Commerce Cmte","type":"senate","tkr":"NVDA","side":"buy","amt":"$15,001–$50,000","traded":"2026-01-09","filed":"2026-02-18"},
+  {"who":"Rep. Dan Meuser","meta":"R-PA · House · Financial Services","type":"house","tkr":"NVDA","side":"sell","amt":"$250,001–$500,000","traded":"2026-01-12","filed":"2026-02-04"},
+  {"who":"Sen. John Fetterman","meta":"D-PA · Senate · Banking Cmte","type":"senate","tkr":"NVDA","side":"buy","amt":"$1,001–$15,000","traded":"2026-01-13","filed":"2026-02-15"},
+  {"who":"Sen. John Fetterman","meta":"D-PA · Senate · Banking Cmte","type":"senate","tkr":"JPM","side":"sell","amt":"$15,001–$50,000","traded":"2026-02-18","filed":"2026-03-20"},
+  {"who":"Sen. Shelley Moore Capito","meta":"R-WV · Senate · Commerce Cmte","type":"senate","tkr":"META","side":"buy","amt":"$1,001–$15,000","traded":"2025-11-13","filed":"2025-12-01"},
+  {"who":"Rep. Gilbert Cisneros","meta":"D-CA31 · House","type":"house","tkr":"SNOW","side":"buy","amt":"$1,001–$15,000","traded":"2026-08-07","filed":"2026-09-10"},
+  {"who":"Sen. John Fetterman","meta":"D-PA · Senate · Banking Cmte","type":"senate","tkr":"GOOG","side":"buy","amt":"$1,001–$15,000","traded":"2026-03-02","filed":"2026-04-01"},
+  {"who":"Rep. Cleo Fields","meta":"D-LA · House","type":"house","tkr":"NFLX","side":"buy","amt":"$1,001–$15,000","traded":"2026-01-06","filed":"2026-02-10"},
+  {"who":"Rep. April McClain Delaney","meta":"D-MD06 · House","type":"house","tkr":"HUBB","side":"buy","amt":"$15,001–$50,000","traded":"2026-08-19","filed":"2026-09-09"},
+  {"who":"Rep. Cleo Fields","meta":"D-LA · House","type":"house","tkr":"TSM","side":"buy","amt":"$1,001–$15,000","traded":"2026-01-06","filed":"2026-02-10"},
+  {"who":"Donald J. Trump","meta":"Executive · President","type":"senate","tkr":"Treasury/ETF bonds","side":"buy","amt":"$1,000,001–$5,000,000","traded":"2026-07-08","filed":"2026-09-22"}
+]

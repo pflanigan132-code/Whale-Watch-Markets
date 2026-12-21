@@ -1,0 +1,157 @@
+{
+  "_meta": {
+    "name": "Whale Watch Markets — committee → sector map",
+    "purpose": "Maps each congressional committee to the market sectors/industries it oversees. The conflict engine flags a trade when an official's committee sector overlaps the traded stock's sector.",
+    "matching_note": "Match a ticker's sector/industry string (from your finance API) against the 'sectors' (broad, GICS-style) and 'industry_keywords' (narrower, case-insensitive substring match) below. 'industry_keywords' give tighter, higher-confidence flags; 'sectors' give broader coverage. Start by requiring an industry_keyword match for a flag; fall back to sector match only if you want more volume.",
+    "stance": "TIGHT by default — fewer, stronger flags. Loosen by trusting the broad 'sectors' match.",
+    "last_reviewed": "2026-12-17",
+    "review_reminder": "Committee assignments and jurisdictions change at the start of each Congress. Re-check rosters and this map each January of an odd year.",
+    "disclaimer": "An overlap is a publicly observable fact about jurisdiction, NOT an accusation of wrongdoing. Keep all generated wording factual."
+  },
+  "committees": [
+    {
+      "committee": "House Armed Services",
+      "chamber": "house",
+      "sectors": ["Industrials"],
+      "industry_keywords": ["aerospace", "defense", "weapons", "military", "shipbuilding"],
+      "plain": "Defense and aerospace — authorizes military spending."
+    },
+    {
+      "committee": "Senate Armed Services",
+      "chamber": "senate",
+      "sectors": ["Industrials"],
+      "industry_keywords": ["aerospace", "defense", "weapons", "military", "shipbuilding"],
+      "plain": "Defense and aerospace — authorizes military spending."
+    },
+    {
+      "committee": "House Financial Services",
+      "chamber": "house",
+      "sectors": ["Financials", "Real Estate"],
+      "industry_keywords": ["bank", "capital markets", "insurance", "mortgage", "consumer finance", "asset management", "fintech", "exchange", "credit"],
+      "plain": "Banks, insurance, housing finance, markets, and fintech."
+    },
+    {
+      "committee": "Senate Banking, Housing, and Urban Affairs",
+      "chamber": "senate",
+      "sectors": ["Financials", "Real Estate"],
+      "industry_keywords": ["bank", "capital markets", "insurance", "mortgage", "consumer finance", "asset management", "fintech", "exchange", "credit", "housing"],
+      "plain": "Banks, insurance, housing, and financial markets."
+    },
+    {
+      "committee": "House Energy and Commerce",
+      "chamber": "house",
+      "sectors": ["Communication Services", "Health Care", "Energy", "Utilities", "Information Technology"],
+      "industry_keywords": ["telecom", "internet", "media", "pharmaceutical", "biotech", "health", "medical", "electric utilities", "oil", "gas", "software", "semiconductor", "consumer electronics"],
+      "plain": "Broad: tech, telecom, media, healthcare/pharma, and energy."
+    },
+    {
+      "committee": "Senate Commerce, Science, and Transportation",
+      "chamber": "senate",
+      "sectors": ["Communication Services", "Information Technology", "Industrials", "Consumer Discretionary"],
+      "industry_keywords": ["telecom", "internet", "media", "airline", "railroad", "aerospace", "automobile", "software", "semiconductor", "transportation", "shipping"],
+      "plain": "Tech, telecom, media, transportation, and aerospace."
+    },
+    {
+      "committee": "House Agriculture",
+      "chamber": "house",
+      "sectors": ["Consumer Staples", "Materials"],
+      "industry_keywords": ["agriculture", "farm", "food", "packaged foods", "fertilizer", "agricultural", "commodities", "crop"],
+      "plain": "Agriculture, food production, and commodities."
+    },
+    {
+      "committee": "Senate Agriculture, Nutrition, and Forestry",
+      "chamber": "senate",
+      "sectors": ["Consumer Staples", "Materials"],
+      "industry_keywords": ["agriculture", "farm", "food", "packaged foods", "fertilizer", "agricultural", "commodities", "crop", "forestry"],
+      "plain": "Agriculture, food, and forestry."
+    },
+    {
+      "committee": "House Transportation and Infrastructure",
+      "chamber": "house",
+      "sectors": ["Industrials"],
+      "industry_keywords": ["airline", "railroad", "trucking", "construction", "engineering", "logistics", "marine", "infrastructure", "transportation"],
+      "plain": "Airlines, rail, trucking, construction, and infrastructure."
+    },
+    {
+      "committee": "House Natural Resources",
+      "chamber": "house",
+      "sectors": ["Energy", "Materials"],
+      "industry_keywords": ["oil", "gas", "mining", "metals", "coal", "drilling", "exploration", "minerals"],
+      "plain": "Oil, gas, mining, and public-lands resources."
+    },
+    {
+      "committee": "Senate Energy and Natural Resources",
+      "chamber": "senate",
+      "sectors": ["Energy", "Utilities", "Materials"],
+      "industry_keywords": ["oil", "gas", "mining", "metals", "coal", "drilling", "exploration", "utilities", "renewable", "nuclear"],
+      "plain": "Energy, utilities, and mining."
+    },
+    {
+      "committee": "Senate Health, Education, Labor and Pensions (HELP)",
+      "chamber": "senate",
+      "sectors": ["Health Care"],
+      "industry_keywords": ["pharmaceutical", "biotech", "health", "medical", "hospital", "life sciences", "drug", "insurance"],
+      "plain": "Healthcare, pharma, biotech, and labor."
+    },
+    {
+      "committee": "House Veterans' Affairs",
+      "chamber": "house",
+      "sectors": ["Health Care"],
+      "industry_keywords": ["health", "medical", "hospital", "pharmaceutical"],
+      "plain": "Veterans' healthcare."
+    },
+    {
+      "committee": "House Science, Space, and Technology",
+      "chamber": "house",
+      "sectors": ["Information Technology", "Industrials"],
+      "industry_keywords": ["aerospace", "software", "semiconductor", "biotech", "research", "space", "technology"],
+      "plain": "Tech, aerospace/space, and R&D."
+    },
+    {
+      "committee": "House Judiciary",
+      "chamber": "house",
+      "sectors": ["Information Technology", "Communication Services"],
+      "industry_keywords": ["internet", "software", "media", "technology"],
+      "plain": "Antitrust — overlaps big tech and media (use cautiously; broad jurisdiction)."
+    },
+    {
+      "committee": "Senate Judiciary",
+      "chamber": "senate",
+      "sectors": ["Information Technology", "Communication Services"],
+      "industry_keywords": ["internet", "software", "media", "technology"],
+      "plain": "Antitrust — overlaps big tech and media (use cautiously; broad jurisdiction)."
+    },
+    {
+      "committee": "House Homeland Security",
+      "chamber": "house",
+      "sectors": ["Information Technology", "Industrials"],
+      "industry_keywords": ["cybersecurity", "security", "defense", "software"],
+      "plain": "Cybersecurity and homeland defense."
+    },
+    {
+      "committee": "Senate Homeland Security and Governmental Affairs",
+      "chamber": "senate",
+      "sectors": ["Information Technology", "Industrials"],
+      "industry_keywords": ["cybersecurity", "security", "defense", "software"],
+      "plain": "Cybersecurity and homeland defense."
+    },
+    {
+      "committee": "Senate Intelligence",
+      "chamber": "senate",
+      "sectors": ["Industrials", "Information Technology"],
+      "industry_keywords": ["defense", "aerospace", "cybersecurity", "security"],
+      "plain": "Defense and intelligence contractors, cybersecurity."
+    },
+    {
+      "committee": "House Education and the Workforce",
+      "chamber": "house",
+      "sectors": ["Consumer Discretionary"],
+      "industry_keywords": ["education", "for-profit education", "staffing"],
+      "plain": "Education and labor/workforce."
+    }
+  ],
+  "broad_jurisdiction_note": {
+    "committees": ["House Ways and Means", "Senate Finance", "House Appropriations", "Senate Appropriations", "House Budget", "Senate Budget"],
+    "handling": "These have jurisdiction so broad (taxes, trade, spending across the whole economy) that a sector overlap flag would be meaningless — nearly every stock would 'overlap.' Do NOT use them for sector-overlap flags. Consider them only for a future, more specific signal (e.g. a trade right before a tax or tariff vote)."
+  }
+}

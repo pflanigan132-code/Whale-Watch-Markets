@@ -1,0 +1,35 @@
+# Tells Render how to run Whale Watch Markets.
+# Push this repo to GitHub, then in Render: New ▸ Blueprint ▸ pick the repo.
+# Render reads this file and sets up both services. You get a free .onrender.com URL.
+
+services:
+  # 1. Website + API (always on, serves the site and the /api/trades feed)
+  - type: web
+    name: whalewatch-web
+    runtime: python
+    plan: free              # free sleeps when idle; 'starter' (~$7/mo) stays always-on
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn api:app
+    envVars:
+      - key: CAPTRACK_DB
+        value: /var/data/captrack.db
+    disk:
+      name: whalewatch-data
+      mountPath: /var/data
+      sizeGB: 1
+
+  # 2. Watcher (runs on a schedule, pulls new filings — no screen needed)
+  - type: cron
+    name: whalewatch-watcher
+    runtime: python
+    plan: free
+    schedule: "*/5 * * * *"   # every 5 minutes
+    buildCommand: pip install -r requirements.txt
+    startCommand: python watcher.py
+    envVars:
+      - key: CAPTRACK_DB
+        value: /var/data/captrack.db
+    disk:
+      name: whalewatch-data
+      mountPath: /var/data
+      sizeGB: 1

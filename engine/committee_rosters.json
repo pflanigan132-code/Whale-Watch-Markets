@@ -1,0 +1,52 @@
+{
+  "_meta": {
+    "purpose": "Maps each canonical official to the committees they sit on. The engine looks up an official here to find their committees.",
+    "status": "STARTER / ILLUSTRATIVE — verify every assignment against official House/Senate rosters or the unitedstates/congress-legislators data before launch. Committee seats change each Congress.",
+    "canonical_id": "Use a stable id (e.g. bioguide id) in production. Here we use a simple slug for the demo.",
+    "last_reviewed": "2026-12-17"
+  },
+  "officials": {
+    "shelley-moore-capito": {
+      "display": "Sen. Shelley Moore Capito",
+      "chamber": "senate",
+      "aliases": ["Shelley Moore Capito", "Capito, Shelley", "Shelley Capito"],
+      "committees": ["Senate Commerce, Science, and Transportation"]
+    },
+    "john-fetterman": {
+      "display": "Sen. John Fetterman",
+      "chamber": "senate",
+      "aliases": ["John Fetterman", "Fetterman, John"],
+      "committees": ["Senate Banking, Housing, and Urban Affairs"]
+    },
+    "gilbert-cisneros": {
+      "display": "Rep. Gilbert Cisneros",
+      "chamber": "house",
+      "aliases": ["Gilbert Cisneros", "Cisneros, Gilbert", "Gil Cisneros"],
+      "committees": ["House Armed Services"]
+    },
+    "dan-meuser": {
+      "display": "Rep. Dan Meuser",
+      "chamber": "house",
+      "aliases": ["Dan Meuser", "Meuser, Daniel", "Daniel Meuser"],
+      "committees": ["House Financial Services"]
+    },
+    "cleo-fields": {
+      "display": "Rep. Cleo Fields",
+      "chamber": "house",
+      "aliases": ["Cleo Fields", "Fields, Cleo"],
+      "committees": []
+    },
+    "april-mcclain-delaney": {
+      "display": "Rep. April McClain Delaney",
+      "chamber": "house",
+      "aliases": ["April McClain Delaney", "McClain Delaney, April", "April Delaney"],
+      "committees": []
+    },
+    "donald-trump": {
+      "display": "Donald J. Trump",
+      "chamber": "executive",
+      "aliases": ["Donald J. Trump", "Donald Trump", "Trump, Donald"],
+      "committees": []
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "_meta": {
+    "purpose": "Cache of ticker -> sector/industry. In production, fill this from a finance API (sector + industry fields) and cache each ticker once. The engine falls back to this file when no live lookup is wired.",
+    "fields": "sector = broad GICS sector; industry = narrower label used for tight matching.",
+    "status": "STARTER — covers the demo tickers. Add more as the watcher sees them."
+  },
+  "tickers": {
+    "META": {"sector": "Communication Services", "industry": "Interactive Media"},
+    "NVDA": {"sector": "Information Technology", "industry": "Semiconductors"},
+    "LMT":  {"sector": "Industrials", "industry": "Aerospace & Defense"},
+    "JPM":  {"sector": "Financials", "industry": "Banks"},
+    "NFLX": {"sector": "Communication Services", "industry": "Entertainment"},
+    "GOOG": {"sector": "Communication Services", "industry": "Interactive Media"},
+    "TSM":  {"sector": "Information Technology", "industry": "Semiconductors"},
+    "MSFT": {"sector": "Information Technology", "industry": "Software"},
+    "SNOW": {"sector": "Information Technology", "industry": "Software"},
+    "HUBB": {"sector": "Industrials", "industry": "Electrical Equipment"},
+    "AAPL": {"sector": "Information Technology", "industry": "Consumer Electronics"}
+  }
+}
